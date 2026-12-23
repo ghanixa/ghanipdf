@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Local environment & logs
+.env
+.env.*
+*.log
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Internal workspace docs (keep local only)
+GEMINI.md
+PROJECT_LOG.md
