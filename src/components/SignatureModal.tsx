@@ -195,7 +195,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
             onClick={() => setTab('upload')}
             className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-xs font-medium transition ${
               tab === 'upload'
-                ? 'bg-indigo-600 text-white shadow'
+                ? 'bg-[#1E2F4D] dark:bg-[#B87B56] text-white shadow'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
@@ -207,7 +207,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
             onClick={() => setTab('draw')}
             className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-xs font-medium transition ${
               tab === 'draw'
-                ? 'bg-indigo-600 text-white shadow'
+                ? 'bg-[#1E2F4D] dark:bg-[#B87B56] text-white shadow'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
@@ -219,8 +219,8 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
         {/* Upload or Draw Area */}
         {tab === 'upload' ? (
           <div className="mb-4">
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-center transition hover:border-indigo-500 dark:border-slate-700 dark:bg-slate-950/60">
-              <Upload className="mb-2 h-6 w-6 text-indigo-500 dark:text-indigo-400" />
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-center transition hover:border-[#B87B56] dark:border-slate-700 dark:bg-slate-950/60">
+              <Upload className="mb-2 h-6 w-6 text-[#B87B56] dark:text-[#B87B56]" />
               <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
                 Click to choose signature image (PNG, JPG, WebP)
               </span>
@@ -281,7 +281,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
                   onClick={() => setInkColor(c.hex)}
                   className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                     inkColor.toLowerCase() === c.hex.toLowerCase()
-                      ? 'border-indigo-500 bg-indigo-50 text-indigo-950 dark:border-indigo-400 dark:bg-indigo-500/20 dark:text-white'
+                      ? 'border-[#B87B56] bg-indigo-50 text-indigo-950 dark:border-indigo-400 dark:bg-indigo-500/20 dark:text-white'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-slate-500'
                   }`}
                 >
@@ -334,7 +334,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
             <div className="mb-1 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>Transparent Output Preview</span>
               {isProcessing && (
-                <span className="text-indigo-500 dark:text-indigo-400">Processing...</span>
+                <span className="text-[#B87B56] dark:text-[#B87B56]">Processing...</span>
               )}
             </div>
             <div
@@ -380,7 +380,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
               type="button"
               disabled={!processedDataUrl || isProcessing}
               onClick={handleConfirm}
-              className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-lg bg-[#1E2F4D] dark:bg-[#B87B56] px-4 py-2 text-sm font-medium text-white hover:bg-[#152238] dark:hover:bg-[#9E6442] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Check className="h-4 w-4" />
               Use Signature

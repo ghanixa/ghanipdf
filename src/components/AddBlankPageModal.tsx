@@ -93,7 +93,7 @@ export const AddBlankPageModal: React.FC<AddBlankPageModalProps> = ({
                   onClick={() => setColor(preset.hex)}
                   className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                     color.toLowerCase() === preset.hex.toLowerCase()
-                      ? 'border-indigo-500 bg-indigo-50 text-indigo-950 dark:border-indigo-400 dark:bg-indigo-500/20 dark:text-white'
+                      ? 'border-[#B87B56] bg-indigo-50 text-indigo-950 dark:border-indigo-400 dark:bg-indigo-500/20 dark:text-white'
                       : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-slate-500'
                   }`}
                 >
@@ -124,7 +124,7 @@ export const AddBlankPageModal: React.FC<AddBlankPageModalProps> = ({
             <select
               value={sizeId}
               onChange={(e) => setSizeId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#B87B56] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             >
               {SIZE_PRESETS.filter((s) => s.id !== 'match' || currentPageSize).map(
                 (s) => (
@@ -144,7 +144,7 @@ export const AddBlankPageModal: React.FC<AddBlankPageModalProps> = ({
             <select
               value={insertIndex}
               onChange={(e) => setInsertIndex(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#B87B56] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             >
               <option value={0}>At the Beginning (Before Page 1)</option>
               {Array.from({ length: totalPages }, (_, i) => (
@@ -166,7 +166,7 @@ export const AddBlankPageModal: React.FC<AddBlankPageModalProps> = ({
           </button>
           <button
             type="submit"
-            className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+            className="flex items-center gap-1.5 rounded-lg bg-[#1E2F4D] dark:bg-[#B87B56] px-4 py-2 text-sm font-medium text-white hover:bg-[#152238] dark:hover:bg-[#9E6442]"
           >
             <Plus className="h-4 w-4" />
             Insert Page

@@ -40,7 +40,7 @@ export const SplitPdfModal: React.FC<SplitPdfModalProps> = ({
       >
         <div className="mb-3 flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
-            <Scissors className="h-5 w-5 text-indigo-500" />
+            <Scissors className="h-5 w-5 text-[#B87B56]" />
             Split PDF ({totalPages} pages)
           </h2>
           <button
@@ -62,7 +62,7 @@ export const SplitPdfModal: React.FC<SplitPdfModalProps> = ({
           <label
             className={`block cursor-pointer rounded-xl border p-3 transition ${
               mode === 'every-n'
-                ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40'
+                ? 'border-[#B87B56] bg-indigo-50 dark:bg-indigo-950/40'
                 : 'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950/50'
             }`}
           >
@@ -101,7 +101,7 @@ export const SplitPdfModal: React.FC<SplitPdfModalProps> = ({
           <label
             className={`block cursor-pointer rounded-xl border p-3 transition ${
               mode === 'ranges'
-                ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40'
+                ? 'border-[#B87B56] bg-indigo-50 dark:bg-indigo-950/40'
                 : 'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950/50'
             }`}
           >
@@ -137,7 +137,7 @@ export const SplitPdfModal: React.FC<SplitPdfModalProps> = ({
           <label
             className={`block cursor-pointer rounded-xl border p-3 transition ${
               mode === 'max-size'
-                ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40'
+                ? 'border-[#B87B56] bg-indigo-50 dark:bg-indigo-950/40'
                 : 'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950/50'
             }`}
           >
@@ -175,7 +175,7 @@ export const SplitPdfModal: React.FC<SplitPdfModalProps> = ({
           <label
             className={`block cursor-pointer rounded-xl border p-3 transition ${
               mode === 'even-odd'
-                ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40'
+                ? 'border-[#B87B56] bg-indigo-50 dark:bg-indigo-950/40'
                 : 'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950/50'
             }`}
           >
@@ -209,7 +209,7 @@ export const SplitPdfModal: React.FC<SplitPdfModalProps> = ({
           <button
             type="submit"
             disabled={isSplitting}
-            className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-lg bg-[#1E2F4D] dark:bg-[#B87B56] px-4 py-2 text-sm font-medium text-white hover:bg-[#152238] dark:hover:bg-[#9E6442] disabled:opacity-50"
           >
             <Scissors className="h-4 w-4" />
             {isSplitting ? 'Splitting...' : 'Split & Download'}

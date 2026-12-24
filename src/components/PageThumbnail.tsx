@@ -88,12 +88,12 @@ export const PageThumbnail: React.FC<PageThumbnailProps> = ({
       onDrop={() => onDrop(index)}
       className={`group relative flex flex-col rounded-xl border p-2.5 transition-all cursor-grab active:cursor-grabbing ${
         isDragTarget
-          ? 'border-indigo-500 ring-2 ring-indigo-500/50 scale-[1.02] bg-white dark:bg-slate-900/90'
+          ? 'border-[#B87B56] ring-2 ring-[#B87B56]/40 scale-[1.02] bg-white dark:bg-[#101829]'
           : isSelected
-            ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/30 ring-1 ring-indigo-500/40'
+            ? 'border-[#B87B56] bg-[#FBF6F2] dark:bg-[#1E2F4D]/40 ring-1 ring-[#B87B56]/40'
             : isActive
-              ? 'border-emerald-500/70 bg-white dark:bg-slate-900/90'
-              : 'border-slate-200 bg-white hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-slate-600'
+              ? 'border-[#1E2F4D] bg-white dark:border-[#B87B56]/70 dark:bg-[#101829]'
+              : 'border-slate-200 bg-white hover:border-[#1E2F4D]/50 dark:border-[#1E2F4D]/60 dark:bg-[#101829] dark:hover:border-[#B87B56]/50'
       }`}
     >
       {/* Top Bar: Checkbox + Source Badge + Annotations Count */}
@@ -107,8 +107,8 @@ export const PageThumbnail: React.FC<PageThumbnailProps> = ({
           title="Select page (Shift+Click for range)"
           className={`flex h-5 w-5 items-center justify-center rounded border text-xs transition ${
             isSelected
-              ? 'border-indigo-500 bg-indigo-600 text-white'
-              : 'border-slate-300 bg-slate-100 text-transparent hover:border-slate-500 dark:border-slate-600 dark:bg-slate-800/80 dark:hover:border-slate-400'
+              ? 'border-[#1E2F4D] bg-[#1E2F4D] text-white dark:border-[#B87B56] dark:bg-[#B87B56]'
+              : 'border-slate-300 bg-slate-100 text-transparent hover:border-slate-500 dark:border-slate-600 dark:bg-[#152238] dark:hover:border-slate-400'
           }`}
         >
           <Check className="h-3.5 w-3.5" />
@@ -145,7 +145,7 @@ export const PageThumbnail: React.FC<PageThumbnailProps> = ({
         {/* Hover Edit Overlay */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/40 opacity-0 transition group-hover:opacity-100">
           <span className="flex items-center gap-1.5 rounded-full bg-slate-900/95 px-3 py-1.5 text-xs font-medium text-white shadow-lg border border-slate-700">
-            <Maximize2 className="h-3.5 w-3.5 text-indigo-400" />
+            <Maximize2 className="h-3.5 w-3.5 text-[#B87B56]" />
             Edit Page
           </span>
         </div>

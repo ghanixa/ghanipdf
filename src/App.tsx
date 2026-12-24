@@ -527,7 +527,7 @@ export function App() {
 
   return (
     <div
-      className="flex h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100"
+      className="flex h-screen flex-col bg-[#F8F9FB] text-[#1E2F4D] dark:bg-[#0B111D] dark:text-slate-100"
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes('Files')) {
           e.preventDefault();
@@ -559,38 +559,38 @@ export function App() {
       />
 
       {/* Top Header */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-2.5 dark:border-[#1E2F4D]/60 dark:bg-[#101829]">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 font-bold text-white shadow-md shadow-indigo-600/30">
-              <FileText className="h-4.5 w-4.5" />
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E2F4D] font-bold text-white border border-[#B87B56]/40">
+              <FileText className="h-4 w-4 text-[#B87B56]" />
             </div>
             <div>
-              <h1 className="text-sm font-bold tracking-tight text-slate-900 dark:text-white leading-none">
+              <h1 className="text-sm font-bold tracking-tight text-[#1E2F4D] dark:text-white leading-none">
                 GhaniPDF
               </h1>
               <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                Local PDF Organizer & Signer
+                Local PDF Workspace
               </span>
             </div>
           </div>
 
-          <div className="hidden xl:flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            100% Local • Zero Uploads
+          <div className="hidden xl:flex items-center gap-1.5 rounded-md border border-[#B87B56]/35 bg-[#FBF6F2] px-2.5 py-1 text-[11px] font-medium text-[#9E6442] dark:border-[#B87B56]/30 dark:bg-[#1E2F4D]/40 dark:text-[#D49B78]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#B87B56]" />
+            Browser-Only · No Uploads
           </div>
         </div>
 
-        {/* Unified 4-Mode Navigation Bar */}
+        {/* Unified 5-Tool Navigation Bar */}
         {pages.length > 0 && (
-          <nav className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-950">
+          <nav className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100/80 p-1 dark:border-[#1E2F4D] dark:bg-[#0B111D]">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
                 viewMode === 'grid'
-                  ? 'bg-white text-slate-900 shadow-sm dark:bg-indigo-600 dark:text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-[#1E2F4D] text-white shadow-sm dark:bg-[#B87B56] dark:text-white'
+                  : 'text-slate-600 hover:text-[#1E2F4D] dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -599,10 +599,10 @@ export function App() {
             <button
               type="button"
               onClick={() => jumpToTool('signature')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
                 viewMode === 'editor' && editorTool === 'signature'
-                  ? 'bg-emerald-500 text-slate-950 font-semibold shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-[#1E2F4D] text-white shadow-sm dark:bg-[#B87B56] dark:text-white'
+                  : 'text-slate-600 hover:text-[#1E2F4D] dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               <PenTool className="h-3.5 w-3.5" />
@@ -611,10 +611,10 @@ export function App() {
             <button
               type="button"
               onClick={() => jumpToTool('highlight')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
                 viewMode === 'editor' && editorTool === 'highlight'
-                  ? 'bg-amber-500 text-slate-950 font-semibold shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-[#1E2F4D] text-white shadow-sm dark:bg-[#B87B56] dark:text-white'
+                  : 'text-slate-600 hover:text-[#1E2F4D] dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               <Highlighter className="h-3.5 w-3.5" />
@@ -623,10 +623,10 @@ export function App() {
             <button
               type="button"
               onClick={() => jumpToTool('whiteout')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
                 viewMode === 'editor' && editorTool === 'whiteout'
-                  ? 'bg-slate-200 text-slate-950 font-semibold shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-[#1E2F4D] text-white shadow-sm dark:bg-[#B87B56] dark:text-white'
+                  : 'text-slate-600 hover:text-[#1E2F4D] dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               <Eraser className="h-3.5 w-3.5" />
@@ -635,10 +635,10 @@ export function App() {
             <button
               type="button"
               onClick={() => jumpToTool('text')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
                 viewMode === 'editor' && editorTool === 'text'
-                  ? 'bg-sky-500 text-slate-950 font-semibold shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-[#1E2F4D] text-white shadow-sm dark:bg-[#B87B56] dark:text-white'
+                  : 'text-slate-600 hover:text-[#1E2F4D] dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               <Type className="h-3.5 w-3.5" />
@@ -657,16 +657,16 @@ export function App() {
                 ? 'Switch to Light Mode'
                 : 'Switch to Black / Dark Mode'
             }
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
           >
             {theme === 'dark' ? (
               <>
-                <Sun className="h-3.5 w-3.5 text-amber-400" />
+                <Sun className="h-3.5 w-3.5 text-[#B87B56]" />
                 <span className="hidden sm:inline">Light</span>
               </>
             ) : (
               <>
-                <Moon className="h-3.5 w-3.5 text-indigo-600" />
+                <Moon className="h-3.5 w-3.5 text-[#1E2F4D]" />
                 <span className="hidden sm:inline">Black</span>
               </>
             )}
@@ -675,21 +675,21 @@ export function App() {
           <button
             type="button"
             onClick={() => mainFileInputRef.current?.click()}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
           >
-            <FolderPlus className="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-400" />
+            <FolderPlus className="h-3.5 w-3.5 text-[#B87B56]" />
             Add PDF / Images
           </button>
 
           {pages.length > 0 && (
             <>
-              <div className="flex items-center rounded-lg border border-slate-300 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+              <div className="flex items-center rounded-lg border border-slate-200 bg-white p-0.5 dark:border-[#1E2F4D] dark:bg-[#152238]">
                 <button
                   type="button"
                   disabled={past.length === 0}
                   onClick={handleUndo}
                   title="Undo"
-                  className="rounded p-1.5 text-slate-600 hover:bg-slate-200 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-700"
+                  className="rounded p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-[#1E2F4D]"
                 >
                   <Undo2 className="h-3.5 w-3.5" />
                 </button>
@@ -698,7 +698,7 @@ export function App() {
                   disabled={future.length === 0}
                   onClick={handleRedo}
                   title="Redo"
-                  className="rounded p-1.5 text-slate-600 hover:bg-slate-200 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-700"
+                  className="rounded p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-[#1E2F4D]"
                 >
                   <Redo2 className="h-3.5 w-3.5" />
                 </button>
@@ -708,7 +708,7 @@ export function App() {
                 type="button"
                 disabled={isExporting}
                 onClick={() => handleExport(false)}
-                className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded-lg bg-[#1E2F4D] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#152238] disabled:opacity-50 dark:bg-[#B87B56] dark:hover:bg-[#9E6442]"
               >
                 <Download className="h-3.5 w-3.5" />
                 {isExporting ? 'Exporting...' : `Export PDF (${pages.length})`}
@@ -755,42 +755,44 @@ export function App() {
           {/* Hero Product Name & Logo */}
           <div className="mb-6 flex flex-col items-center text-center">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/30">
-                <FileText className="h-7 w-7" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1E2F4D] text-white border border-[#B87B56]/40 shadow-sm">
+                <FileText className="h-6 w-6 text-[#B87B56]" />
               </div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+              <h2 className="text-3xl font-bold tracking-tight text-[#1E2F4D] dark:text-white leading-tight">
                 GhaniPDF
               </h2>
-              <img
-                src="/ghanixa-logo.jpg"
-                alt="Ghani XA"
-                className="h-12 w-12 rounded-xl object-cover shadow-sm ring-1 ring-slate-300 dark:ring-slate-700"
-              />
+              <div className="rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-[#1E2F4D]">
+                <img
+                  src="/ghanixa-logo.jpg"
+                  alt="Ghani XA"
+                  className="h-10 w-10 rounded-lg object-contain"
+                />
+              </div>
             </div>
           </div>
 
           <div
-            className={`w-full max-w-xl rounded-3xl border-2 border-dashed p-9 text-center transition ${
+            className={`w-full max-w-xl rounded-2xl border-2 border-dashed p-9 text-center transition ${
               isDraggingOver
-                ? 'border-indigo-400 bg-indigo-50 dark:bg-indigo-950/30 scale-[1.01]'
-                : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900/50'
+                ? 'border-[#B87B56] bg-[#FBF6F2] dark:bg-[#1E2F4D]/30'
+                : 'border-slate-300 bg-white dark:border-[#1E2F4D] dark:bg-[#101829]'
             }`}
           >
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600/15 text-indigo-600 dark:bg-indigo-600/20 dark:text-indigo-400">
-              <Upload className="h-7 w-7" />
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#FBF6F2] text-[#B87B56] border border-[#B87B56]/30 dark:bg-[#1E2F4D]/50">
+              <Upload className="h-6 w-6" />
             </div>
 
-            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-md border border-[#B87B56]/35 bg-[#FBF6F2] px-2.5 py-0.5 text-xs font-semibold text-[#9E6442] dark:border-[#B87B56]/30 dark:bg-[#1E2F4D]/50 dark:text-[#D49B78]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#B87B56]" />
               100% Free & Local
             </div>
 
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="text-xl font-bold text-[#1E2F4D] dark:text-white">
               Drop your PDFs or Images here
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">
-              Organize pages, stamp auto-transparent signatures, highlight,
-              whiteout, and export—without uploading a single file.
+              Organize pages, stamp transparent signatures, highlight, whiteout,
+              and export directly in your browser.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -798,7 +800,7 @@ export function App() {
                 type="button"
                 disabled={isLoadingFiles}
                 onClick={() => mainFileInputRef.current?.click()}
-                className="flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 hover:bg-indigo-500 disabled:opacity-50"
+                className="flex items-center gap-2 rounded-lg bg-[#1E2F4D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#152238] disabled:opacity-50 dark:bg-[#B87B56] dark:hover:bg-[#9E6442]"
               >
                 <FolderPlus className="h-4 w-4" />
                 {isLoadingFiles ? 'Loading...' : 'Choose PDF / Image Files'}
@@ -807,18 +809,18 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setBlankModalInsertIndex(0)}
-                className="flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
               >
-                <SquarePlus className="h-4 w-4 text-sky-500 dark:text-sky-400" />
+                <SquarePlus className="h-4 w-4 text-[#B87B56]" />
                 Start with Blank / Color Page
               </button>
             </div>
 
-            <div className="mt-6 flex items-center justify-center gap-2 text-xs text-slate-500">
-              <Lock className="h-3.5 w-3.5 text-emerald-400" />
+            <div className="mt-6 flex items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Lock className="h-3.5 w-3.5 text-[#B87B56]" />
               <span>
-                Everything runs in your browser RAM. No servers, no paywalls, no
-                watermarks.
+                All processing happens in browser memory. Files never leave your
+                device.
               </span>
             </div>
           </div>
@@ -906,19 +908,19 @@ export function App() {
       )}
 
       {/* Subtle Footer */}
-      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white/80 px-4 py-1.5 text-[11px] text-slate-500 dark:border-slate-800/80 dark:bg-slate-900/70">
+      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-4 py-1.5 text-[11px] text-slate-500 dark:border-[#1E2F4D]/60 dark:bg-[#101829]">
         <span>
-          Built by Ghani XA —{' '}
+          Built by Ghani XA ·{' '}
           <a
             href="https://dev.ghanixa.com"
             target="_blank"
             rel="noreferrer"
-            className="text-slate-600 underline decoration-slate-300 hover:text-indigo-600 dark:text-slate-400 dark:decoration-slate-700 dark:hover:text-indigo-400"
+            className="text-[#1E2F4D] underline decoration-slate-300 hover:text-[#B87B56] dark:text-[#D49B78] dark:decoration-[#1E2F4D] dark:hover:text-white"
           >
             dev.ghanixa.com
           </a>
         </span>
-        <span>MIT Open Source • 100% Client-Side Processing</span>
+        <span>MIT License · Client-Side Processing</span>
       </footer>
 
       {/* Modals */}

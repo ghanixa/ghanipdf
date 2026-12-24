@@ -141,8 +141,8 @@ const MiniPageThumb: React.FC<{
       onClick={onSelect}
       className={`flex w-full flex-col items-center rounded-lg border p-1.5 transition ${
         isActive
-          ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-500 dark:bg-indigo-950/50'
-          : 'border-slate-200 bg-white hover:border-slate-400 dark:border-slate-800 dark:bg-slate-950/70 dark:hover:border-slate-600'
+          ? 'border-[#B87B56] bg-[#FBF6F2] ring-1 ring-[#B87B56] dark:bg-[#1E2F4D]/60'
+          : 'border-slate-200 bg-white hover:border-[#1E2F4D]/40 dark:border-[#1E2F4D]/60 dark:bg-[#0B111D] dark:hover:border-[#B87B56]/50'
       }`}
     >
       <canvas
@@ -497,18 +497,18 @@ export const PageEditor: React.FC<PageEditorProps> = ({
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       {/* Top Editor Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white/90 px-4 py-2 dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2 dark:border-[#1E2F4D]/60 dark:bg-[#101829]">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={onBackToGrid}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All Pages
           </button>
 
-          <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-800" />
+          <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-[#1E2F4D]" />
 
           {/* Tools */}
           <button
@@ -516,8 +516,8 @@ export const PageEditor: React.FC<PageEditorProps> = ({
             onClick={() => setTool('select')}
             className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
               tool === 'select'
-                ? 'bg-indigo-600 text-white'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-[#1E2F4D] text-white dark:bg-[#B87B56]'
+                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#152238]'
             }`}
           >
             <MousePointer2 className="h-3.5 w-3.5" />
@@ -529,8 +529,8 @@ export const PageEditor: React.FC<PageEditorProps> = ({
             onClick={() => setTool('highlight')}
             className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
               tool === 'highlight'
-                ? 'bg-amber-500 text-slate-950 font-semibold'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-[#1E2F4D] text-white dark:bg-[#B87B56]'
+                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#152238]'
             }`}
           >
             <Highlighter className="h-3.5 w-3.5" />
@@ -542,8 +542,8 @@ export const PageEditor: React.FC<PageEditorProps> = ({
             onClick={() => setTool('whiteout')}
             className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
               tool === 'whiteout'
-                ? 'bg-slate-200 text-slate-950 font-semibold ring-1 ring-slate-400'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-[#1E2F4D] text-white dark:bg-[#B87B56]'
+                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#152238]'
             }`}
             title="Cover old text or sensitive info with an opaque box"
           >
@@ -556,8 +556,8 @@ export const PageEditor: React.FC<PageEditorProps> = ({
             onClick={() => setTool('text')}
             className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
               tool === 'text'
-                ? 'bg-sky-500 text-slate-950 font-semibold'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-[#1E2F4D] text-white dark:bg-[#B87B56]'
+                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#152238]'
             }`}
           >
             <Type className="h-3.5 w-3.5" />
@@ -575,8 +575,8 @@ export const PageEditor: React.FC<PageEditorProps> = ({
             }}
             className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
               tool === 'signature'
-                ? 'bg-emerald-500 text-slate-950 font-semibold'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-[#1E2F4D] text-white dark:bg-[#B87B56]'
+                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#152238]'
             }`}
           >
             <PenTool className="h-3.5 w-3.5" />
@@ -586,7 +586,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
           <button
             type="button"
             onClick={onOpenSignatureModal}
-            className="rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
           >
             {activeSignature ? 'Change / Recolor Sig' : 'Setup Signature'}
           </button>
@@ -678,7 +678,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
                     }}
                     className={`h-5 w-5 rounded-full border-2 transition ${
                       current.toLowerCase() === hex.toLowerCase()
-                        ? 'border-indigo-500 scale-110'
+                        ? 'border-[#B87B56] scale-110'
                         : 'border-slate-400'
                     }`}
                     style={{ backgroundColor: hex }}
@@ -885,7 +885,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
                   }}
                   className={`rounded p-1 ${
                     (selectedAnn?.type === 'text' ? selectedAnn.bold : textBold)
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-[#1E2F4D] dark:bg-[#B87B56] text-white'
                       : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
@@ -908,7 +908,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
                     (selectedAnn?.type === 'text'
                       ? selectedAnn.italic
                       : textItalic)
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-[#1E2F4D] dark:bg-[#B87B56] text-white'
                       : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
@@ -940,7 +940,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
                       }}
                       className={`rounded p-1 ${
                         activeAl === al
-                          ? 'bg-indigo-600 text-white'
+                          ? 'bg-[#1E2F4D] dark:bg-[#B87B56] text-white'
                           : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
                       }`}
                     >
@@ -1068,7 +1068,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
                 <button
                   type="button"
                   onClick={() => handleStampAcrossPages('selected')}
-                  className="rounded bg-indigo-600 px-2.5 py-1 font-medium text-white hover:bg-indigo-500"
+                  className="rounded bg-[#1E2F4D] dark:bg-[#B87B56] px-2.5 py-1 font-medium text-white hover:bg-[#152238] dark:hover:bg-[#9E6442]"
                 >
                   Stamp Selected ({selectedPageIds.size})
                 </button>
@@ -1258,7 +1258,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
                     }}
                     className={`absolute group ${
                       isSel
-                        ? 'ring-2 ring-indigo-500 z-20'
+                        ? 'ring-2 ring-[#B87B56] z-20'
                         : 'hover:ring-1 hover:ring-indigo-400/60 z-10'
                     }`}
                   >
@@ -1359,7 +1359,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
                             origH: ann.height,
                           };
                         }}
-                        className="absolute -bottom-1.5 -right-1.5 h-3.5 w-3.5 cursor-nwse-resize rounded-sm border border-white bg-indigo-600 shadow"
+                        className="absolute -bottom-1.5 -right-1.5 h-3.5 w-3.5 cursor-nwse-resize rounded-sm border border-white bg-[#1E2F4D] dark:bg-[#B87B56] shadow"
                       />
                     )}
                   </div>
@@ -1398,7 +1398,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
         <aside className="hidden w-64 shrink-0 flex-col border-l border-slate-200 bg-white/80 lg:flex dark:border-slate-800 dark:bg-slate-900/60">
           <div className="flex items-center justify-between border-b border-slate-200 px-3.5 py-2.5 dark:border-slate-800">
             <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-              <Layers className="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-400" />
+              <Layers className="h-3.5 w-3.5 text-[#B87B56] dark:text-[#B87B56]" />
               Edits Jump List ({annotations.length})
             </span>
           </div>
@@ -1424,7 +1424,7 @@ export const PageEditor: React.FC<PageEditorProps> = ({
                     }}
                     className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-xs cursor-pointer transition ${
                       isCurrent
-                        ? 'border-indigo-500 bg-indigo-50 text-indigo-950 dark:bg-indigo-950/50 dark:text-white'
+                        ? 'border-[#B87B56] bg-indigo-50 text-indigo-950 dark:bg-indigo-950/50 dark:text-white'
                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-300 dark:hover:border-slate-700'
                     }`}
                   >

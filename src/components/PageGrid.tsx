@@ -120,16 +120,16 @@ export const PageGrid: React.FC<PageGridProps> = ({
       />
 
       {/* Organizer Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white/80 dark:border-slate-800 dark:bg-slate-900/60 px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2.5 dark:border-[#1E2F4D]/60 dark:bg-[#101829]">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={selectedCount === pages.length ? onClearSelection : onSelectAll}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
           >
             {selectedCount === pages.length ? (
               <>
-                <CheckSquare className="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-400" />
+                <CheckSquare className="h-3.5 w-3.5 text-[#B87B56]" />
                 Deselect All
               </>
             ) : (
@@ -143,9 +143,9 @@ export const PageGrid: React.FC<PageGridProps> = ({
           <button
             type="button"
             onClick={() => onOpenBlankModal(pages.length)}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-sky-700 hover:border-sky-400 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/80 dark:text-sky-300 dark:hover:border-sky-500/50 dark:hover:bg-slate-700"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
           >
-            <SquarePlus className="h-3.5 w-3.5" />
+            <SquarePlus className="h-3.5 w-3.5 text-[#B87B56]" />
             + Blank / Color Page
           </button>
 
@@ -154,10 +154,10 @@ export const PageGrid: React.FC<PageGridProps> = ({
               <button
                 type="button"
                 onClick={() => onSignPagesOneClick(false)}
-                className="flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-500/25 dark:border-emerald-600/50 dark:bg-emerald-600/20 dark:text-emerald-300 dark:hover:bg-emerald-600/30"
+                className="flex items-center gap-1.5 rounded-lg border border-[#B87B56]/40 bg-[#FBF6F2] px-2.5 py-1.5 text-xs font-semibold text-[#9E6442] hover:bg-[#F5EBE3] dark:border-[#B87B56]/40 dark:bg-[#1E2F4D]/60 dark:text-[#D49B78] dark:hover:bg-[#1E2F4D]"
                 title="Stamp your transparent signature onto all pages in one click"
               >
-                <PenTool className="h-3.5 w-3.5" />
+                <PenTool className="h-3.5 w-3.5 text-[#B87B56]" />
                 Sign All ({pages.length})
               </button>
 
@@ -166,8 +166,8 @@ export const PageGrid: React.FC<PageGridProps> = ({
                 onClick={onOpenPageNumbers}
                 className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                   hasPageNumbers
-                    ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
-                    : 'border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700'
+                    ? 'border-[#1E2F4D] bg-[#1E2F4D] text-white dark:border-[#B87B56] dark:bg-[#B87B56]'
+                    : 'border-slate-200 bg-white text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]'
                 }`}
               >
                 <Hash className="h-3.5 w-3.5" />
@@ -179,8 +179,8 @@ export const PageGrid: React.FC<PageGridProps> = ({
                 onClick={onOpenWatermark}
                 className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                   hasWatermark
-                    ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
-                    : 'border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700'
+                    ? 'border-[#1E2F4D] bg-[#1E2F4D] text-white dark:border-[#B87B56] dark:bg-[#B87B56]'
+                    : 'border-slate-200 bg-white text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]'
                 }`}
               >
                 <Stamp className="h-3.5 w-3.5" />
@@ -190,7 +190,7 @@ export const PageGrid: React.FC<PageGridProps> = ({
               <button
                 type="button"
                 onClick={onOpenCompress}
-                className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
               >
                 <Minimize2 className="h-3.5 w-3.5" />
                 Compress
@@ -199,7 +199,7 @@ export const PageGrid: React.FC<PageGridProps> = ({
               <button
                 type="button"
                 onClick={onOpenSplit}
-                className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
               >
                 <Scissors className="h-3.5 w-3.5" />
                 Split PDF
@@ -208,7 +208,7 @@ export const PageGrid: React.FC<PageGridProps> = ({
               <button
                 type="button"
                 onClick={() => onExportImages('png', false)}
-                className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
                 title="Download all pages as PNG images"
               >
                 <ImageIcon className="h-3.5 w-3.5" />
@@ -221,13 +221,13 @@ export const PageGrid: React.FC<PageGridProps> = ({
         {/* Selection Bulk Actions (shown only when 1+ pages selected) */}
         {selectedCount > 0 && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-indigo-600 dark:text-indigo-300">
+            <span className="text-xs font-semibold text-[#B87B56]">
               {selectedCount} selected
             </span>
             <button
               type="button"
               onClick={() => onSignPagesOneClick(true)}
-              className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-500"
+              className="flex items-center gap-1.5 rounded-lg bg-[#B87B56] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#9E6442]"
             >
               <PenTool className="h-3.5 w-3.5" />
               Sign Selected ({selectedCount})
@@ -235,7 +235,7 @@ export const PageGrid: React.FC<PageGridProps> = ({
             <button
               type="button"
               onClick={onExportSelected}
-              className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+              className="flex items-center gap-1.5 rounded-lg bg-[#1E2F4D] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#152238]"
             >
               <Download className="h-3.5 w-3.5" />
               Export PDF ({selectedCount})
@@ -243,7 +243,7 @@ export const PageGrid: React.FC<PageGridProps> = ({
             <button
               type="button"
               onClick={() => onExportImages('png', true)}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
             >
               <ImageIcon className="h-3.5 w-3.5" />
               PNG
@@ -251,7 +251,7 @@ export const PageGrid: React.FC<PageGridProps> = ({
             <button
               type="button"
               onClick={() => onExportImages('jpeg', true)}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:bg-[#152238] dark:text-slate-200 dark:hover:bg-[#1E2F4D]"
             >
               <ImageIcon className="h-3.5 w-3.5" />
               JPG
@@ -269,7 +269,7 @@ export const PageGrid: React.FC<PageGridProps> = ({
       </div>
 
       {/* Thumbnail Grid */}
-      <div className="flex-1 overflow-y-auto p-5 bg-slate-50 dark:bg-slate-950">
+      <div className="flex-1 overflow-y-auto p-5 bg-[#F8F9FB] dark:bg-[#0B111D]">
         <div className="mb-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span>
             Drag & drop thumbnails to reorder • Click any page to edit • Shift+Click to select range

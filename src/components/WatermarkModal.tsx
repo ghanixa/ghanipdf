@@ -39,7 +39,7 @@ export const WatermarkModal: React.FC<WatermarkModalProps> = ({
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
-            <Stamp className="h-5 w-5 text-indigo-500" />
+            <Stamp className="h-5 w-5 text-[#B87B56]" />
             Watermark (All Pages)
           </h2>
           <button
@@ -57,7 +57,7 @@ export const WatermarkModal: React.FC<WatermarkModalProps> = ({
             onClick={() => setDraft((d) => ({ ...d, kind: 'text' }))}
             className={`flex-1 rounded-lg py-1.5 text-xs font-medium transition ${
               draft.kind === 'text'
-                ? 'bg-indigo-600 text-white shadow'
+                ? 'bg-[#1E2F4D] dark:bg-[#B87B56] text-white shadow'
                 : 'text-slate-600 dark:text-slate-400'
             }`}
           >
@@ -68,7 +68,7 @@ export const WatermarkModal: React.FC<WatermarkModalProps> = ({
             onClick={() => setDraft((d) => ({ ...d, kind: 'image' }))}
             className={`flex-1 rounded-lg py-1.5 text-xs font-medium transition ${
               draft.kind === 'image'
-                ? 'bg-indigo-600 text-white shadow'
+                ? 'bg-[#1E2F4D] dark:bg-[#B87B56] text-white shadow'
                 : 'text-slate-600 dark:text-slate-400'
             }`}
           >
@@ -148,8 +148,8 @@ export const WatermarkModal: React.FC<WatermarkModalProps> = ({
             </>
           ) : (
             <div>
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-center hover:border-indigo-500 dark:border-slate-700 dark:bg-slate-950/60">
-                <Upload className="mb-1.5 h-5 w-5 text-indigo-500" />
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-center hover:border-[#B87B56] dark:border-slate-700 dark:bg-slate-950/60">
+                <Upload className="mb-1.5 h-5 w-5 text-[#B87B56]" />
                 <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
                   Upload Logo / Stamp (PNG or JPG)
                 </span>
@@ -229,7 +229,7 @@ export const WatermarkModal: React.FC<WatermarkModalProps> = ({
           <button
             type="button"
             onClick={() => onSave(draft)}
-            className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+            className="flex items-center gap-1.5 rounded-lg bg-[#1E2F4D] dark:bg-[#B87B56] px-4 py-2 text-sm font-medium text-white hover:bg-[#152238] dark:hover:bg-[#9E6442]"
           >
             <Check className="h-4 w-4" />
             Apply
