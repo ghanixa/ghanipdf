@@ -655,6 +655,16 @@ export function App() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowTutorialModal(true)}
+            title="Watch 3-minute GhaniPDF walkthrough"
+            className="flex items-center gap-1.5 rounded-lg border border-[#B87B56]/40 bg-[#FBF6F2] px-2.5 py-1.5 text-xs font-medium text-[#9E6442] hover:bg-[#F5EBE3] dark:border-[#B87B56]/35 dark:bg-[#152238] dark:text-[#D49B78] dark:hover:bg-[#1E2F4D]"
+          >
+            <PlayCircle className="h-3.5 w-3.5 text-[#B87B56]" />
+            <span className="hidden sm:inline">Watch Tutorial</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             title={
               theme === 'dark'
@@ -832,16 +842,6 @@ export function App() {
           <p className="mt-5 text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400">
             Powered by <span className="font-semibold text-slate-700 dark:text-slate-200">Ghani XA</span>
           </p>
-
-          <button
-            type="button"
-            onClick={() => setShowTutorialModal(true)}
-            title="Watch 3-minute GhaniPDF walkthrough"
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#B87B56]/40 bg-[#FBF6F2] px-3 py-1.5 text-xs font-medium text-[#9E6442] hover:bg-[#F5EBE3] dark:border-[#B87B56]/35 dark:bg-[#152238] dark:text-[#D49B78] dark:hover:bg-[#1E2F4D]"
-          >
-            <PlayCircle className="h-3.5 w-3.5 text-[#B87B56]" />
-            Watch Tutorial
-          </button>
         </main>
       ) : viewMode === 'grid' ? (
         <PageGrid
