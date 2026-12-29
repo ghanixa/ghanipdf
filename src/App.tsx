@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Download,
   Eraser,
+  ExternalLink,
   FileText,
   FolderPlus,
   Highlighter,
@@ -10,6 +11,7 @@ import {
   Lock,
   Moon,
   PenTool,
+  PlayCircle,
   Redo2,
   ShieldCheck,
   SquarePlus,
@@ -17,6 +19,7 @@ import {
   Type,
   Undo2,
   Upload,
+  X,
 } from 'lucide-react';
 import type {
   Annotation,
@@ -119,6 +122,7 @@ export function App() {
   const [isCompressing, setIsCompressing] = useState(false);
   const [showSplitModal, setShowSplitModal] = useState(false);
   const [isSplitting, setIsSplitting] = useState(false);
+  const [showTutorialModal, setShowTutorialModal] = useState(false);
 
   const [pageNumberConfig, setPageNumberConfig] = useState<PageNumberConfig>({
     enabled: false,
@@ -651,6 +655,16 @@ export function App() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowTutorialModal(true)}
+            title="Watch 3-minute GhaniPDF walkthrough"
+            className="flex items-center gap-1.5 rounded-lg border border-[#B87B56]/40 bg-[#FBF6F2] px-2.5 py-1.5 text-xs font-medium text-[#9E6442] hover:bg-[#F5EBE3] dark:border-[#B87B56]/35 dark:bg-[#152238] dark:text-[#D49B78] dark:hover:bg-[#1E2F4D]"
+          >
+            <PlayCircle className="h-3.5 w-3.5 text-[#B87B56]" />
+            <span className="hidden sm:inline">Watch Tutorial</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             title={
               theme === 'dark'
@@ -1018,6 +1032,56 @@ export function App() {
           onClose={() => setShowSplitModal(false)}
           onSplit={handleSplitExport}
         />
+      )}
+
+      {showTutorialModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setShowTutorialModal(false)}
+        >
+          <div
+            className="w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-[#1E2F4D] dark:bg-[#101829]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-[#1E2F4D]">
+              <div className="flex items-center gap-2">
+                <PlayCircle className="h-5 w-5 text-[#B87B56]" />
+                <h2 className="text-sm font-semibold text-[#1E2F4D] dark:text-white">
+                  GhaniPDF Walkthrough (3 Min)
+                </h2>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href="https://www.youtube.com/watch?v=k28dQZtt4rM"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-[#1E2F4D] hover:bg-slate-50 dark:border-[#1E2F4D] dark:text-[#D49B78] dark:hover:bg-[#152238]"
+                >
+                  Open on YouTube
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowTutorialModal(false)}
+                  aria-label="Close tutorial"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#152238] dark:hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/k28dQZtt4rM?rel=0"
+                title="GhaniPDF Full Tutorial"
+                className="h-full w-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
